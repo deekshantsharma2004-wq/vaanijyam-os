@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vaanijyam One-Screen OS — admin demo. Orders, stock, inbox, payments, returns and tasks in one screen. Demo data only.">
+<title>Vaanijyam One-Screen OS — Admin (Demo)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>VAANIJYAM <span>One-Screen OS</span></h1>
+      <p class="brand-sub">Admin · Jaipur premium ethnic wear · <span id="today-date">7 December 2026</span></p>
+    </div>
+    <span class="demo-badge">Demo — sample data</span>
+    <div class="topbar-right">
+      <input id="global-search" type="search" placeholder="Search order / phone / product — ⌘K" aria-label="Search orders">
+      <button class="btn btn-ghost" data-act="show-lock">Sign-in &amp; roles</button>
+    </div>
+  </div>
+</header>
+
+<nav class="mainnav" aria-label="Admin sections">
+  <button class="nav-btn active" data-view="today">Today’s work</button>
+  <button class="nav-btn" data-view="orders">Orders</button>
+  <button class="nav-btn" data-view="stock">Stock</button>
+  <button class="nav-btn" data-view="inbox">Inbox</button>
+  <button class="nav-btn" data-view="payments">Payments</button>
+  <button class="nav-btn" data-view="returns">Returns</button>
+  <button class="nav-btn" data-view="tasks">Tasks</button>
+  <button class="nav-btn" data-view="health">Site Health</button>
+</nav>
+
+<main>
+  <p class="direction-note"><strong>Design direction: Futuristic Admin (Direction 2) — direction to confirm, founder picks.</strong> Dark glass command centre: ink #0E141B, slate #182230, teal #2DD4BF; Space Grotesk + Inter + JetBrains Mono, all self-hosted. If the founder picks another direction, this command-centre layout stays and only the skin changes.</p>
+  <section id="kpis" aria-label="Today at a glance"></section>
+  <div id="view"></div>
+</main>
+
+<footer>
+  <p>Demo only — pre-seeded sample orders, stock, chats and money figures. Nothing here sends a real message, payment or shipment. Catalogue: 47 products with prices verified 7 Dec 2026. v3 rebuild — same admin as Round 2 (post-audit fixes applied); fonts replaced with verified per-weight files. Catalogue note: the Orchid Dress (price not visible in fetch) is listed on the storefront as price to be confirmed and is not in the admin stock list, which covers the 47 priced styles. Sizes S–3XL on most styles; 7XL availability to be confirmed per style. Exchange policy as written on vaanijyam.in (7 Dec 2026): 7-day exchange, refunds as store credit only, 10–15 days processing, first exchange free, ₹199 repeat fee.</p>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
