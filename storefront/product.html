@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product — Vaanijyam, Jaipur</title>
+<meta name="description" content="Vaanijyam product page. Verified price, size codes, exchange terms and WhatsApp ordering. Per-size availability to be confirmed with the store.">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="preview-bar"><div class="wrap"><strong>Preview build</strong><span>Prices from verified data (7 Dec 2026). Buying, delivery check and COD are not connected yet — orders go through WhatsApp.</span></div></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="wordmark">Vaanijyam</span><span class="tag">Jaipur · Ethnic Wear</span></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="collections.html">Collections</a>
+      <a href="letters.html">Letters from Vani</a>
+      <a href="policy.html">Exchange &amp; Returns</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="breadcrumb"><a href="index.html">Home</a> / <a href="collections.html">Collections</a> / <span id="crumb-name">Product</span></p>
+    <div id="product-root">
+      <div class="empty" style="margin: 32px 0;"><p>Loading product…</p></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>Vaanijyam</h3>
+        <p>Premium Indian ethnic wear, Jaipur.<br>30-A, Vishvesharia Nagar, Gopalpura Bypass,<br>Jaipur, Rajasthan 302018</p>
+        <p><a href="tel:+917426877067">+91-7426877067</a></p>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="collections.html">All collections</a></li>
+          <li><a href="letters.html">Letters from Vani</a></li>
+          <li><a href="policy.html">Exchange &amp; Return Policy</a></li>
+          <li><a href="contact.html">Contact &amp; store hours</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Help</h3>
+        <ul>
+          <li><a href="policy.html">Exchange &amp; Return Policy</a></li>
+          <li><a href="contact.html">Contact &amp; store hours</a></li>
+          <li><a href="https://www.vaanijyam.in/" target="_blank" rel="noopener">Live site: vaanijyam.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>Preview build by Craft N Build, 7 Dec 2026 — Direction 2, to confirm, founder picks. Not the live store; nothing here takes payment. Catalogue note: Orchid Dress price to be confirmed; admin stock covers the 47 priced styles.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+<script>
+var SIZE_ROWS = [
+  ["Bust (garment)", "To be confirmed"],
+  ["Waist (garment)", "To be confirmed"],
+  ["Hip (garment)", "To be confirmed"],
+  ["Shoulder", "To be confirmed"],
+  ["Length", "To be confirmed"],
+  ["Model height / size worn", "To be confirmed"]
+];
+
+loadData().then(function (data) {
+  var root = document.getElementById("product-root");
+  var id = getParam("id");
+  var p = data.products.find(function (x) { return x.id === id; });
+  if (!p) {
+    root.innerHTML = '<div class="empty" style="margin: 32px 0;"><p><strong>Product not found.</strong></p><p><a href="collections.html">Browse all collections</a></p></div>';
+    return;
+  }
+  document.title = p.name + " — Vaanijyam, Jaipur";
+  document.getElementById("crumb-name").textContent = p.name;
+
+  var sizes = sizesFor(p);
+  var price = p.price_inr != null
+    ? '<p class="price">' + fmtPrice(p.price_inr) + '</p><p class="muted small">Price as listed on vaanijyam.in · Source: <a href="' + esc(p.source_url) + '" target="_blank" rel="noopener">vaanijyam.in</a> · ' + esc(p.source_date) + "</p>"
+    : '<p class="price">Price to be confirmed</p><p class="muted small">This style name was seen on vaanijyam.in, but its price was not visible in the fetch (7 Dec 2026). Please confirm the price on WhatsApp before ordering.</p>';
+  var fabric = p.fabric
+    ? '<p><strong>Fabric &amp; work:</strong> ' + esc(p.fabric) + "</p>"
+    : '<p class="muted"><strong>Fabric &amp; work:</strong> not stated in the verified fetch. Confirm on WhatsApp if it matters for your order.</p>';
+
+  var sizeTable = '<table class="measure"><thead><tr><th>Size code</th><th>Bust (body size, inches)</th></tr></thead><tbody>' +
+    sizes.map(function (s) {
+      return "<tr><td><strong>" + esc(s.code) + "</strong></td><td>" + (s.bust ? s.bust + "″" : "—") + "</td></tr>";
+    }).join("") + "</tbody></table>" +
+    '<p class="muted small">Size codes as listed on vaanijyam.in category pages. ' +
+    (p.collection === "Rangeelo Lehariya" ? "This category lists sizes from M (38) — no S (36) appears for it. " : "") +
+    "Which sizes are actually in stock on this style is <strong>not confirmed</strong> — the live site renders sizes with JavaScript and the prior live audit sampled only L–3XL. Please confirm your size on WhatsApp before paying.</p>";
+
+  var measureTable = '<table class="measure"><thead><tr><th>Measurement</th><th>This style</th></tr></thead><tbody>' +
+    SIZE_ROWS.map(function (r) { return "<tr><td>" + esc(r[0]) + '</td><td class="tbc">' + esc(r[1]) + "</td></tr>"; }).join("") + "</tbody></table>" +
+    '<p class="muted small">No size guide page was found on vaanijyam.in and no per-size garment measurements are published there. The table above is the structure the store should fill in with real measurements — no numbers are invented here.</p>';
+
+  root.innerHTML =
+    '<div class="product-layout">' +
+    '<div>' + placeholderHTML(p, true) +
+    '<div class="demo-note"><strong>Photo:</strong> this is a labelled placeholder. The real Vaanijyam photo for this style has not been added yet — no other brand’s photo and no AI-generated garment is used in its place.</div>' +
+    "</div>" +
+    '<div class="product-info">' +
+    "<h1>" + esc(p.name) + "</h1>" +
+    '<p class="muted">' + esc(p.collection) + " · Vaanijyam, Jaipur</p>" +
+    price + fabric +
+    '<div class="panel"><h3>Select a size</h3><div class="size-pills" id="size-pills" role="group" aria-label="Select a size">' +
+    sizes.map(function (s, i) {
+      return '<button type="button" class="size-pill" data-size="' + esc(s.code) + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' + esc(s.code) + "</button>";
+    }).join("") + "</div>" +
+    '<p class="muted small" style="margin-top: 10px;">Sizes are shown as listed on the live site. Availability of the selected size on this style is not confirmed — confirm on WhatsApp before paying.</p></div>' +
+    '<a class="btn btn-whatsapp" id="wa-btn" href="' + waLink(p, sizes[0].code) + '" target="_blank" rel="noopener">Order on WhatsApp — ' + (p.price_inr != null ? fmtPrice(p.price_inr) : "price to confirm") + "</a>" +
+    '<div class="demo-note"><strong>Demo — sends nothing on this site.</strong> The button opens WhatsApp with your product and size pre-filled. No order is placed here, and no payment is taken here.</div>' +
+    '<div class="panel"><h3>Delivery check</h3>' +
+    '<div class="pincode-row"><input id="pincode" inputmode="numeric" autocomplete="postal-code" placeholder="Enter pincode" aria-label="Enter pincode" maxlength="6">' +
+    '<button class="btn btn-dark" type="button" id="pincode-btn">Check delivery</button></div>' +
+    '<p class="muted small" id="pincode-result" role="status"></p></div>' +
+    '<div class="note"><strong>Cash on Delivery is available</strong> on the live site (confirmed by live audit, 7 Dec 2026). Payment gateway on the live site: Razorpay (same audit; not re-verified in this round). No delivery timeline is published on vaanijyam.in — this page promises none.</div>' +
+    '<div class="note"><strong>Exchange &amp; return:</strong> non-sale items within 7 days of delivery. Refunds are issued as <strong>store credit only</strong>, valid 1 year, processed in 10–15 days. First exchange free; later exchanges carry a ₹199 shipping fee. Full terms: <a href="policy.html">Exchange &amp; Return Policy</a>.</div>' +
+    "</div></div>" +
+    '<section class="section"><div class="wrap" style="padding: 0;">' +
+    '<h2>Size guide</h2>' + sizeTable +
+    '<h2 style="margin-top: 32px;">Per-size garment measurements</h2>' + measureTable +
+    "</div></section>";
+
+  var selected = sizes[0].code;
+  var waBtn = document.getElementById("wa-btn");
+  document.getElementById("size-pills").addEventListener("click", function (e) {
+    var btn = e.target.closest("button.size-pill");
+    if (!btn) return;
+    selected = btn.getAttribute("data-size");
+    document.querySelectorAll("#size-pills .size-pill").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    waBtn.href = waLink(p, selected);
+  });
+  document.getElementById("pincode-btn").addEventListener("click", function () {
+    var pin = document.getElementById("pincode").value.trim();
+    var out = document.getElementById("pincode-result");
+    if (!/^\d{6}$/.test(pin)) { out.textContent = "Please enter a valid 6-digit pincode."; return; }
+    out.textContent = "Demo — delivery check is not connected yet. No delivery timelines are published on vaanijyam.in, so no real date can be shown for pincode " + pin + ". Share your pincode on WhatsApp and the store will confirm delivery.";
+  });
+}).catch(function () {
+  document.getElementById("product-root").innerHTML = '<div class="empty" style="margin: 32px 0;"><p>Product data could not be loaded. Please refresh.</p></div>';
+});
+</script>
+</body>
+</html>
