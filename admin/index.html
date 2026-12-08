@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vaanijyam Admin OS — Demo</title>
+<meta name="description" content="Vaanijyam Admin OS demo. Demo data only — real authentication and integrations required before launch.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Sign-in (demo) -->
+<section id="signin" class="signin" aria-label="Demo sign in">
+  <div class="signin-card">
+    <p class="eyebrow">Vaanijyam &middot; Jaipur</p>
+    <h1>Admin OS</h1>
+    <p class="signin-sub">Orders, inventory, finance, returns and customers — one operating view for the store.</p>
+    <p class="demo-note"><strong>Demo sign-in</strong> — real authentication required before launch. Any name enters the demo; nothing here is connected to live systems.</p>
+    <form id="signin-form">
+      <label for="signin-name">Your name</label>
+      <input id="signin-name" name="name" type="text" autocomplete="name" placeholder="e.g. Store Manager" required>
+      <button type="submit" class="btn btn-primary btn-block">Enter demo Admin OS</button>
+    </form>
+    <a class="signin-back" href="../index.html">&larr; Back to storefront</a>
+  </div>
+</section>
+
+<!-- App shell -->
+<div id="app" class="app" hidden>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-name">Vaanijyam</span>
+      <span class="brand-sub">Admin OS</span>
+    </div>
+    <nav id="nav" class="nav" aria-label="Admin modules"></nav>
+    <div class="sidebar-foot">
+      <a class="side-link" href="../index.html">View storefront</a>
+      <button type="button" class="side-link" id="signout">Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="search-wrap">
+        <label class="sr-only" for="global-search">Search orders, products and customers</label>
+        <input id="global-search" type="search" placeholder="Search orders, products, customers…" autocomplete="off">
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+      <span class="badge badge-demo" title="Demo data only">DEMO</span>
+      <span id="who" class="who"></span>
+      <button type="button" class="btn btn-ghost" id="reset-demo">Reset demo data</button>
+    </header>
+    <main id="view" class="view" tabindex="-1"></main>
+    <footer class="foot">Vaanijyam Admin OS — demo build. Data shown is demo data stored in this browser only; no live orders, payments or messages are affected.</footer>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="core.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

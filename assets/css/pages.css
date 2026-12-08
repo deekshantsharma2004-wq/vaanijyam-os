@@ -1,0 +1,50 @@
+/* Team D page styles (cart/checkout/contact/policy/letters/size-guide).
+   All classes are d- prefixed to avoid collisions with other teams.
+   Shared layout/header/footer come from assets/css/site.css. */
+.d-page{max-width:1100px;margin:0 auto;padding:24px 16px 64px;box-sizing:border-box}
+.d-page *{box-sizing:border-box}
+.d-eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:600;opacity:.75;margin:0 0 8px}
+.d-title{font-size:clamp(1.7rem,4.5vw,2.6rem);line-height:1.15;margin:0 0 12px}
+.d-lede{font-size:1.05rem;line-height:1.6;max-width:68ch;margin:0 0 24px}
+.d-note{border:1px solid var(--line,#ddd);border-radius:12px;padding:14px 16px;line-height:1.55;background:var(--paper,#faf7f2);margin:0 0 20px}
+.d-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:860px){.d-grid-2{grid-template-columns:1.5fr 1fr;align-items:start}.d-grid-cards{grid-template-columns:1fr 1fr}}
+.d-card{border:1px solid var(--line,#e3ddd3);border-radius:16px;padding:20px;background:var(--paper,#fff)}
+.d-card h2,.d-card h3{margin-top:0}
+.d-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--maroon,#2b2118);background:var(--maroon,#2b2118);color:#fff;font:inherit;font-weight:600;text-decoration:none;cursor:pointer;width:100%}
+.d-btn[disabled]{opacity:.45;cursor:not-allowed}
+.d-btn-outline{background:transparent;color:var(--maroon,#2b2118)}
+.d-btn-auto{width:auto}
+.d-link{color:inherit;text-underline-offset:3px}
+/* Cart */
+.d-cart-item{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line,#e3ddd3)}
+.d-cart-item img{width:76px;height:96px;object-fit:cover;border-radius:10px;display:block;background:#eee}
+.d-cart-item h3{margin:0 0 4px;font-size:1.05rem}
+.d-muted{opacity:.75;line-height:1.5}
+.d-qty{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line,#ccc);border-radius:999px;padding:2px}
+.d-qty button{width:44px;height:44px;border:0;background:transparent;font-size:1.25rem;cursor:pointer;border-radius:999px}
+.d-qty output{min-width:2ch;text-align:center;font-weight:600}
+.d-row{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.d-remove{background:none;border:0;padding:12px 4px;min-height:44px;text-decoration:underline;cursor:pointer;font:inherit;color:inherit}
+.d-summary-line{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+.d-summary-total{border-top:1px solid var(--line,#e3ddd3);margin-top:8px;padding-top:14px;font-size:1.15rem;font-weight:700}
+.d-empty{text-align:center;padding:48px 16px;border:1px dashed var(--line,#ccc);border-radius:16px}
+/* Forms */
+.d-field{margin:0 0 16px}
+.d-field label{display:block;font-weight:600;margin:0 0 6px}
+.d-field input,.d-field select,.d-field textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line,#bbb);border-radius:10px;font:inherit;background:#fff;color:inherit}
+.d-field textarea{min-height:120px;resize:vertical}
+.d-radio{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line,#ccc);border-radius:12px;padding:14px;margin:0 0 12px;cursor:pointer;min-height:48px}
+.d-radio input{width:22px;height:22px;margin-top:2px;flex:none}
+.d-error{color:#9b1c1c;font-weight:600}
+.d-success{border:1px solid #2e7d32;border-radius:16px;padding:24px;background:#f1f8f1;line-height:1.6}
+/* Static pages */
+.d-prose{max-width:76ch;line-height:1.7}
+.d-prose h2{margin:32px 0 10px;font-size:1.35rem}
+.d-prose li{margin:0 0 8px}
+.d-table-wrap{overflow-x:auto}
+.d-table{border-collapse:collapse;width:100%;min-width:420px}
+.d-table th,.d-table td{border:1px solid var(--line,#ddd);padding:12px 14px;text-align:left}
+.d-table th{background:var(--paper,#faf7f2)}
+.d-map{width:100%;height:340px;border:0;border-radius:16px;display:block}
+.d-letter h3{margin:0 0 6px;font-size:1.3rem}
